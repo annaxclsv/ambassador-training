@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>General Training - XCLSV Academy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { 
+      background: #090f16; 
+      color: #f0ece4; 
+      font-family: 'DM Sans', sans-serif;
+      overflow: hidden;
+    }
+    
+    .app { display: flex; height: 100vh; }
+    
+    /* Sidebar */
+    .sidebar {
+      width: 300px;
+      background: #0d1b2a;
+      border-right: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    
+    .sidebar-header {
+      padding: 28px 24px 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    
+    .sidebar-title {
+      font-size: 16px;
+      font-weight: 700;
+      font-family: 'Playfair Display', Georgia, serif;
+      margin-bottom: 4px;
+    }
+    
+    .sidebar-subtitle {
+      font-size: 12px;
+      color: #4a6070;
+    }
+    
+    .sidebar-modules {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 0;
+    }
+    
+    .module-item {
+      padding: 10px 24px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-left: 2px solid transparent;
+      transition: all 0.15s;
+    }
+    
+    .module-item:hover {
+      background: rgba(255,255,255,0.02);
+    }
+    
+    .module-item.active {
+      background: rgba(255,105,180,0.08);
+      border-left-color: #FF69B4;
+    }
+    
+    .module-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+    
+    .module-item.active .module-icon {
+      background: rgba(255,105,180,0.15);
+      border-color: rgba(255,105,180,0.5);
+      color: #FF69B4;
+    }
+    
+    .module-info {
+      flex: 1;
+      min-width: 0;
+    }
+    
+    .module-id {
+      font-size: 11px;
+      color: #3a5060;
+      font-family: monospace;
+      margin-bottom: 2px;
+    }
+    
+    .module-title {
+      font-size: 13px;
+      color: #5a6a7a;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    
+    .module-item.active .module-title {
+      color: #f0ece4;
+      font-weight: 600;
+    }
+    
+    /* Main Content */
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    
+    .topbar {
+      height: 56px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      align-items: center;
+      padding: 0 32px;
+      gap: 16px;
+      background: #0a1520;
+    }
+    
+    .back-btn {
+      background: transparent;
+      border: none;
+      color: #4a6070;
+      cursor: pointer;
+      fontSize: 18px;
+      padding: 4px 8px;
+      line-height: 1;
+    }
+    
+    .back-btn:hover {
+      color: #FF69B4;
+    }
+    
+    .topbar-divider {
+      height: 20px;
+      width: 1px;
+      background: rgba(255,255,255,0.08);
+    }
+    
+    .topbar-breadcrumb {
+      font-size: 12px;
+      color: #4a6070;
+    }
+    
+    .topbar-breadcrumb span {
+      color: #FF69B4;
+    }
+    
+    .slide-dots {
+      margin-left: auto;
+      display: flex;
+      gap: 4px;
+    }
+    
+    .slide-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 3px;
+      background: rgba(255,255,255,0.12);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .slide-dot.active {
+      width: 18px;
+      background: #FF69B4;
+    }
+    
+    /* Slide Area */
+    .slide-container {
+      flex: 1;
+      overflow: hidden;
+      position: relative;
+    }
+    
+    .slide-content {
+      height: 100%;
+      overflow-y: auto;
+    }
+    
+    /* Bottom Nav */
+    .bottom-nav {
+      height: 68px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      align-items: center;
+      padding: 0 56px;
+      gap: 16px;
+      background: #0a1520;
+    }
+    
+    .nav-btn {
+      padding: 10px 28px;
+      border-radius: 6px;
+      font-size: 13px;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 500;
+      transition: all 0.15s;
+    }
+    
+    .nav-btn.back {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #6a7a8a;
+    }
+    
+    .nav-btn.back:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    
+    .nav-btn.next {
+      background: linear-gradient(135deg, #FF69B4, #FFB6D9);
+      border: none;
+      color: #0d1b2a;
+      font-weight: 700;
+    }
+    
+    .progress-bar-container {
+      flex: 1;
+      height: 2px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 1px;
+    }
+    
+    .progress-bar {
+      height: 100%;
+      background: #FF69B4;
+      border-radius: 1px;
+      transition: width 0.3s;
+    }
+    
+    /* Slide Styles */
+    .slide {
+      padding: 48px 56px;
+    }
+    
+    .slide h2 {
+      font-size: 36px;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 700;
+      color: #f0ece4;
+      line-height: 1.2;
+      margin-bottom: 24px;
+    }
+    
+    .slide p {
+      font-size: 18px;
+      color: #a8b4c0;
+      line-height: 1.75;
+      max-width: 640px;
+    }
+    
+    .accent-bar {
+      width: 40px;
+      height: 3px;
+      background: #FF69B4;
+      margin-bottom: 32px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-title">General Training</div>
+        <div class="sidebar-subtitle">10 Training Modules</div>
+      </div>
+      <div class="sidebar-modules" id="sidebar-modules">
+        <!-- Will be populated by JS -->
+      </div>
+    </div>
+    
+    <!-- Main -->
+    <div class="main">
+      <div class="topbar">
+        <button class="back-btn" onclick="goHome()">☰</button>
+        <div class="topbar-divider"></div>
+        <div class="topbar-breadcrumb">
+          <span id="module-id">TP-001</span> · <span id="module-title">Welcome & Company Overview</span>
+        </div>
+        <div class="slide-dots" id="slide-dots"></div>
+      </div>
+      
+      <div class="slide-container">
+        <div class="slide-content" id="slide-content">
+          <!-- Slide content will render here -->
+        </div>
+      </div>
+      
+      <div class="bottom-nav">
+        <button class="nav-btn back" id="prev-btn" onclick="prevSlide()">← Back</button>
+        <div class="progress-bar-container">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+        <button class="nav-btn next" id="next-btn" onclick="nextSlide()">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Module data (10 training modules from document)
+    const MODULES = [
+      {
+        id: "TP-001",
+        title: "Welcome & Company Overview",
+        icon: "◈",
+        slides: [
+          { type: "hero", heading: "Welcome to XCLSV Media", body: "You're now part of one of the fastest-growing iGaming affiliate and influencer marketing companies in the country. Before your first shift, this training covers everything you need to know to represent XCLSV confidently and get paid." }
+        ]
+      },
+      {
+        id: "TP-002",
+        title: "Availability & Scheduling",
+        icon: "◷",
+        slides: [
+          { type: "hero", heading: "How Scheduling Works", body: "Shifts don't get assigned randomly — they start with you filling out your availability. Miss the form or ignore a confirmation, and you miss the shift." }
+        ]
+      },
+      {
+        id: "TP-003",
+        title: "Day-of-Event Protocol",
+        icon: "◉",
+        slides: [
+          { type: "hero", heading: "Event Day — Step by Step", body: "The day of your shift, your Ambassador Manager will post everything you need in the shift WhatsApp group. Read it before you leave the house." }
+        ]
+      },
+      {
+        id: "TP-004",
+        title: "Dress Code & Appearance",
+        icon: "◻",
+        slides: [
+          { type: "hero", heading: "Look the Part", body: "You are the face of XCLSV and of our clients at every event. How you present yourself matters. This is a brand environment — dress accordingly." }
+        ]
+      },
+      {
+        id: "TP-005",
+        title: "Pay & Banking Setup",
+        icon: "◈",
+        slides: [
+          { type: "hero", heading: "How You Get Paid", body: "You are paid per verified sign-up. Every completed sign-up you track correctly puts money in your account." }
+        ]
+      },
+      {
+        id: "TP-006",
+        title: "Performance Standards",
+        icon: "◎",
+        slides: [
+          { type: "hero", heading: "How You're Evaluated", body: "Ambassador performance is reviewed on a regular cycle. These reviews determine whether you continue getting shifts." }
+        ]
+      },
+      {
+        id: "TP-007",
+        title: "The Sign-Up Process",
+        icon: "◑",
+        slides: [
+          { type: "hero", heading: "The Core Skill — Sign-Up Walkthrough", body: "This is what you're here to do. Every other module supports this one. Learn this process cold — you'll be doing it dozens of times per shift." }
+        ]
+      },
+      {
+        id: "TP-008",
+        title: "Pitches & Role Plays",
+        icon: "◐",
+        slides: [
+          { type: "hero", heading: "The Approach", body: "You have seconds to make a first impression. These pitches are your starting points — memorize them, then make them your own." }
+        ]
+      },
+      {
+        id: "TP-009",
+        title: "Real Money vs. Social Apps",
+        icon: "◪",
+        slides: [
+          { type: "hero", heading: "Know Your Products", body: "One of the most common and costly ambassador mistakes is not knowing the difference between app categories." }
+        ]
+      },
+      {
+        id: "TP-010",
+        title: "First Shift Checklist",
+        icon: "✓",
+        slides: [
+          { type: "hero", heading: "Your First Shift — Everything You Need", body: "This module replaces the voice message you'd normally receive before your first shift. Read it carefully and complete every item." }
+        ]
+      }
+    ];
+
+    // Additional module sets for other training types
+    const YOUR_ROLE_MODULES = [
+      {
+        id: "YR-001",
+        title: "Ambassador Responsibilities",
+        icon: "👤",
+        slides: [
+          { type: "hero", heading: "Your Main Responsibilities", body: "Approach event attendees and introduce them to our sports betting and iGaming partners. Guide new users through the sign-up process using the XCLSV QR code portal. Track every completed sign-up with a photo and send it to your shift WhatsApp group. Represent XCLSV professionally at all times." }
+        ]
+      }
+    ];
+
+    const CUSTOMER_APPROACH_MODULES = [
+      {
+        id: "CA-001",
+        title: "Customer Engagement",
+        icon: "💬",
+        slides: [
+          { type: "hero", heading: "How to Approach Customers", body: "Use natural, confident pitches: 'Hi, I'm [your name] — how are you doing tonight? I'm here partnered with this bar today and a few iGaming companies. Have you done any sports betting or mobile gambling?' The question at the end is your pivot into the conversation." }
+        ]
+      }
+    ];
+
+    const COMPLIANCE_MODULES = [
+      {
+        id: "CR-001",
+        title: "Legal Requirements",
+        icon: "✅",
+        slides: [
+          { type: "hero", heading: "Age Requirements & Compliance", body: "Real Money Gaming (DraftKings, FanDuel, Caesars) requires age 21+. Social Gaming apps (Wild Vegas, RealPrize) require age 18+. Always verify before starting the sign-up process. Credit cards are NOT accepted for RMG apps — only debit cards and bank accounts." }
+        ]
+      }
+    ];
+
+    // Determine which module set to use based on URL parameter
+    function getModuleSet() {
+      const params = new URLSearchParams(window.location.search);
+      const moduleType = params.get('module');
+      
+      switch(moduleType) {
+        case 'your-role':
+          return YOUR_ROLE_MODULES;
+        case 'customer-approach':
+          return CUSTOMER_APPROACH_MODULES;
+        case 'compliance':
+          return COMPLIANCE_MODULES;
+        default:
+          return MODULES;
+      }
+    }
+
+    // Update the MODULES reference
+    let ACTIVE_MODULES = getModuleSet();
+
+    let currentModuleIndex = 0;
+    let currentSlideIndex = 0;
+
+    // Initialize
+    function init() {
+      renderSidebar();
+      loadModule(0);
+    }
+
+    function renderSidebar() {
+      const container = document.getElementById('sidebar-modules');
+      container.innerHTML = ACTIVE_MODULES.map((m, i) => `
+        <div class="module-item ${i === 0 ? 'active' : ''}" onclick="loadModule(${i})">
+          <div class="module-icon">${m.icon}</div>
+          <div class="module-info">
+            <div class="module-id">${m.id}</div>
+            <div class="module-title">${m.title}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function loadModule(index) {
+      currentModuleIndex = index;
+      currentSlideIndex = 0;
+      
+      // Update sidebar
+      document.querySelectorAll('.module-item').forEach((el, i) => {
+        el.classList.toggle('active', i === index);
+      });
+      
+      // Update topbar
+      const module = ACTIVE_MODULES[index];
+      document.getElementById('module-id').textContent = module.id;
+      document.getElementById('module-title').textContent = module.title;
+      
+      renderSlideDots();
+      renderSlide();
+    }
+
+    function renderSlideDots() {
+      const module = ACTIVE_MODULES[currentModuleIndex];
+      const container = document.getElementById('slide-dots');
+      container.innerHTML = module.slides.map((_, i) => 
+        `<div class="slide-dot ${i === currentSlideIndex ? 'active' : ''}" onclick="goToSlide(${i})"></div>`
+      ).join('');
+    }
+
+    function renderSlide() {
+      const module = ACTIVE_MODULES[currentModuleIndex];
+      const slide = module.slides[currentSlideIndex];
+      const container = document.getElementById('slide-content');
+      
+      if (slide.type === 'hero') {
+        container.innerHTML = `
+          <div class="slide">
+            <div class="accent-bar"></div>
+            <h2>${slide.heading}</h2>
+            <p>${slide.body}</p>
+          </div>
+        `;
+      } else if (slide.type === 'text') {
+        container.innerHTML = `
+          <div class="slide">
+            <h2>${slide.heading}</h2>
+            <p>${slide.body}</p>
+          </div>
+        `;
+      }
+      
+      updateProgress();
+      updateButtons();
+      renderSlideDots();
+    }
+
+    function updateProgress() {
+      const module = MODULES[currentModuleIndex];
+      const progress = ((currentSlideIndex + 1) / module.slides.length) * 100;
+      document.getElementById('progress-bar').style.width = progress + '%';
+    }
+
+    function updateButtons() {
+      const module = ACTIVE_MODULES[currentModuleIndex];
+      const prevBtn = document.getElementById('prev-btn');
+      const nextBtn = document.getElementById('next-btn');
+      
+      prevBtn.disabled = currentModuleIndex === 0 && currentSlideIndex === 0;
+      
+      const isLastSlide = currentSlideIndex === module.slides.length - 1;
+      const isLastModule = currentModuleIndex === ACTIVE_MODULES.length - 1;
+      
+      if (isLastSlide && isLastModule) {
+        nextBtn.textContent = 'Complete Training ✓';
+      } else if (isLastSlide) {
+        nextBtn.textContent = 'Next Module →';
+      } else {
+        nextBtn.textContent = 'Next →';
+      }
+    }
+
+    function nextSlide() {
+      const module = ACTIVE_MODULES[currentModuleIndex];
+      
+      if (currentSlideIndex < module.slides.length - 1) {
+        currentSlideIndex++;
+        renderSlide();
+      } else if (currentModuleIndex < ACTIVE_MODULES.length - 1) {
+        loadModule(currentModuleIndex + 1);
+      } else {
+        alert('Training complete! 🎉');
+        goHome();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlideIndex > 0) {
+        currentSlideIndex--;
+        renderSlide();
+      }
+    }
+
+    function goToSlide(index) {
+      currentSlideIndex = index;
+      renderSlide();
+    }
+
+    function goHome() {
+      window.location.href = '/';
+    }
+
+    // Initialize on load
+    init();
+  </script>
+</body>
+</html>

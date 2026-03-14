@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Challenge - XCLSV Academy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { 
+      background: #090f16; 
+      color: #f0ece4; 
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .header {
+      padding: 24px 40px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    
+    .back-btn {
+      background: transparent;
+      border: none;
+      color: #a8b4c0;
+      cursor: pointer;
+      font-size: 24px;
+      padding: 4px 8px;
+      transition: all 0.2s;
+    }
+    
+    .back-btn:hover {
+      color: #FF69B4;
+      transform: translateX(-3px);
+    }
+    
+    .header-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 20px;
+      font-weight: 700;
+    }
+    
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 60px 40px;
+      flex: 1;
+    }
+    
+    .quiz-intro {
+      text-align: center;
+      margin-bottom: 40px;
+      padding: 40px 20px;
+      background: linear-gradient(135deg, rgba(255,105,180,0.15), rgba(255,182,217,0.08));
+      border-radius: 16px;
+      border: 1px solid rgba(255,105,180,0.2);
+    }
+    
+    .quiz-intro h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 64px;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #FF69B4, #FFB6D9);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .quiz-intro p {
+      font-size: 20px;
+      color: #f0ece4;
+      max-width: 700px;
+      margin: 0 auto 36px;
+      font-weight: 500;
+    }
+    
+    .quiz-stats {
+      display: flex;
+      justify-content: center;
+      gap: 60px;
+      margin-bottom: 32px;
+    }
+    
+    .stat {
+      text-align: center;
+    }
+    
+    .stat-value {
+      font-size: 48px;
+      font-weight: 700;
+      color: #FF69B4;
+      margin-bottom: 8px;
+      text-shadow: 0 0 20px rgba(255,105,180,0.4);
+    }
+    
+    .stat-label {
+      font-size: 14px;
+      color: #a8b4c0;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+    
+    .start-btn {
+      background: linear-gradient(135deg, #FF69B4, #FFB6D9);
+      border: none;
+      border-radius: 12px;
+      padding: 20px 60px;
+      color: #0d1b2a;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s;
+      box-shadow: 0 8px 24px rgba(255,105,180,0.4);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    
+    .start-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(255,105,180,0.5);
+    }
+    
+    .quiz-container {
+      display: none;
+    }
+    
+    .quiz-container.active {
+      display: block;
+    }
+    
+    .question-card {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px;
+      padding: 40px;
+      margin-bottom: 32px;
+    }
+    
+    .question-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+    
+    .question-number {
+      font-size: 13px;
+      color: #FF69B4;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+    }
+    
+    .question-progress {
+      font-size: 13px;
+      color: #4a6070;
+    }
+    
+    .question-text {
+      font-size: 22px;
+      font-weight: 600;
+      color: #f0ece4;
+      line-height: 1.5;
+      margin-bottom: 32px;
+    }
+    
+    .answers {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    
+    .answer-option {
+      background: rgba(255,255,255,0.03);
+      border: 2px solid rgba(255,255,255,0.08);
+      border-radius: 8px;
+      padding: 20px 24px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    
+    .answer-option:hover {
+      border-color: rgba(255,105,180,0.3);
+      background: rgba(255,105,180,0.05);
+    }
+    
+    .answer-option.selected {
+      border-color: #FF69B4;
+      background: rgba(255,105,180,0.1);
+    }
+    
+    .answer-option.correct {
+      border-color: #6fd900;
+      background: rgba(111,217,0,0.1);
+      position: relative;
+    }
+    
+    .answer-option.correct::after {
+      content: '✓';
+      position: absolute;
+      right: 20px;
+      font-size: 28px;
+      color: #6fd900;
+      font-weight: 700;
+    }
+    
+    .answer-option.incorrect {
+      border-color: #ff4444;
+      background: rgba(255,68,68,0.1);
+      position: relative;
+    }
+    
+    .answer-option.incorrect::after {
+      content: '✗';
+      position: absolute;
+      right: 20px;
+      font-size: 28px;
+      color: #ff4444;
+      font-weight: 700;
+    }
+    
+    .answer-option.disabled {
+      pointer-events: none;
+      opacity: 0.7;
+    }
+    
+    .answer-letter {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+    
+    .answer-option.selected .answer-letter {
+      background: #FF69B4;
+      color: #0d1b2a;
+    }
+    
+    .answer-text {
+      font-size: 16px;
+      color: #a8b4c0;
+    }
+    
+    .nav-buttons {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    
+    .nav-btn {
+      padding: 12px 32px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+    
+    .nav-btn.secondary {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #6a7a8a;
+    }
+    
+    .nav-btn.primary {
+      background: linear-gradient(135deg, #FF69B4, #FFB6D9);
+      border: none;
+      color: #0d1b2a;
+    }
+    
+    .nav-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    
+    .results {
+      display: none;
+      text-align: center;
+    }
+    
+    .results.active {
+      display: block;
+    }
+    
+    .results h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 42px;
+      margin-bottom: 24px;
+    }
+    
+    .score-display {
+      font-size: 72px;
+      font-weight: 700;
+      color: #FF69B4;
+      margin-bottom: 16px;
+    }
+    
+    .score-label {
+      font-size: 18px;
+      color: #a8b4c0;
+      margin-bottom: 40px;
+    }
+    
+    .results-actions {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <button class="back-btn" onclick="goHome()">←</button>
+    <div class="header-title">Quiz Challenge</div>
+  </div>
+
+  <div class="container">
+    <!-- Intro Screen -->
+    <div class="quiz-intro" id="intro">
+      <h1>Quiz Challenge</h1>
+      <p>Test your knowledge of XCLSV ambassador training. Answer all 20 questions and score 80% or higher to pass.</p>
+      
+      <div class="quiz-stats">
+        <div class="stat">
+          <div class="stat-value">20</div>
+          <div class="stat-label">Questions</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">80%</div>
+          <div class="stat-label">Pass Score</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">~5</div>
+          <div class="stat-label">Minutes</div>
+        </div>
+      </div>
+      
+      <button class="start-btn" onclick="startQuiz()">Start Quiz</button>
+    </div>
+
+    <!-- Quiz Container -->
+    <div class="quiz-container" id="quiz">
+      <div class="question-card">
+        <div class="question-header">
+          <div class="question-number" id="question-number">QUESTION 1</div>
+          <div class="question-progress" id="question-progress">1 / 20</div>
+        </div>
+        
+        <div class="question-text" id="question-text"></div>
+        
+        <div class="answers" id="answers"></div>
+      </div>
+      
+      <div class="nav-buttons">
+        <button class="nav-btn secondary" id="prev-btn" onclick="prevQuestion()" disabled>← Previous</button>
+        <button class="nav-btn primary" id="next-btn" onclick="nextQuestion()">Next →</button>
+      </div>
+    </div>
+
+    <!-- Results Screen -->
+    <div class="results" id="results">
+      <h2>Quiz Complete!</h2>
+      <div class="score-display" id="score-display">85%</div>
+      <div class="score-label" id="score-label">You passed! Great job.</div>
+      
+      <div class="results-actions">
+        <button class="nav-btn secondary" onclick="goHome()">← Back to Home</button>
+        <button class="nav-btn primary" onclick="retakeQuiz()">Retake Quiz</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+      {
+        question: "What is the pay per verified sign-up for ambassadors?",
+        answers: ["$20", "$25", "$30", "$35"],
+        correct: 2
+      },
+      {
+        question: "What day of the week is payday?",
+        answers: ["Monday", "Wednesday", "Thursday", "Friday"],
+        correct: 3
+      },
+      {
+        question: "What is the pay period for ambassadors?",
+        answers: ["Monday - Sunday", "Sunday - Saturday", "Bi-weekly", "1st-15th of month"],
+        correct: 0
+      },
+      {
+        question: "What is the minimum age for Real Money Gaming apps (DraftKings, FanDuel, Caesars)?",
+        answers: ["18", "19", "21", "25"],
+        correct: 2
+      },
+      {
+        question: "What is the minimum age for Social Gaming apps?",
+        answers: ["16", "18", "21", "No age requirement"],
+        correct: 1
+      },
+      {
+        question: "Which payment method is NOT accepted for Real Money Gaming apps?",
+        answers: ["Debit cards", "Bank accounts", "Credit cards", "PayPal"],
+        correct: 2
+      },
+      {
+        question: "How long do you have to respond to a shift confirmation?",
+        answers: ["Same day", "1-2 days", "3-5 days", "1 week"],
+        correct: 1
+      },
+      {
+        question: "How often is the availability form sent?",
+        answers: ["Weekly", "Every other week", "Monthly", "Quarterly"],
+        correct: 1
+      },
+      {
+        question: "What notification setting is critical for ambassadors?",
+        answers: ["Email notifications ON", "WhatsApp notifications ON", "Text message alerts", "Slack notifications"],
+        correct: 1
+      },
+      {
+        question: "Which of the following is NOT allowed as ambassador attire?",
+        answers: ["Black jeans", "XCLSV t-shirt", "Sweatpants", "Black slacks"],
+        correct: 2
+      },
+      {
+        question: "What information must be sent to the WhatsApp group for EVERY sign-up?",
+        answers: ["Name, email, app, photo of bet", "Name and email only", "Photo of bet only", "App name only"],
+        correct: 0
+      },
+      {
+        question: "Which of the following is true during events?",
+        answers: ["You can eat anytime", "Parking is always covered", "Keep your phone accessible", "You can leave early if slow"],
+        correct: 2
+      },
+      {
+        question: "When signing up a customer, their name must be:",
+        answers: ["Any nickname they prefer", "Their legal name exactly as on ID", "First name only", "Username of their choice"],
+        correct: 1
+      },
+      {
+        question: "What address should customers use when signing up?",
+        answers: ["Current residence address", "Work address", "The address on their government ID", "Any address in the state"],
+        correct: 2
+      },
+      {
+        question: "Sign-ups without what do NOT count?",
+        answers: ["Email confirmation", "Photo proof sent to WhatsApp group", "Customer signature", "Manager approval"],
+        correct: 1
+      },
+      {
+        question: "When you arrive at an event, what must you do FIRST?",
+        answers: ["Start approaching customers", "Find the on-site manager and check in", "Take photos of the venue", "Set up your QR code"],
+        correct: 1
+      },
+      {
+        question: "What is the policy on eating and drinking during events?",
+        answers: ["Allowed anytime", "Only during breaks", "Not allowed unless otherwise advised", "Only water is allowed"],
+        correct: 2
+      },
+      {
+        question: "What must be completed before you receive payment?",
+        answers: ["Social media post", "HomeBase & banking information setup", "Customer feedback form", "Event survey"],
+        correct: 1
+      },
+      {
+        question: "Who can use the XCLSV QR code for sign-ups?",
+        answers: ["Anyone who wants to sign up", "New users ONLY", "Returning customers for different apps", "Friends and family"],
+        correct: 1
+      },
+      {
+        question: "What does the Ambassador Manager share in the WhatsApp group on event day?",
+        answers: ["Only the location", "Dress code, location, time, rewards, apps, point of contact", "Just the time and rewards", "Only the apps being promoted"],
+        correct: 1
+      }
+    ];
+
+    let currentQuestion = 0;
+    let userAnswers = [];
+    let selectedAnswer = null;
+    let answered = false;
+
+    function startQuiz() {
+      document.getElementById('intro').style.display = 'none';
+      document.getElementById('quiz').classList.add('active');
+      loadQuestion();
+    }
+
+    function loadQuestion() {
+      answered = false;
+      const q = QUESTIONS[currentQuestion];
+      document.getElementById('question-number').textContent = `QUESTION ${currentQuestion + 1}`;
+      document.getElementById('question-progress').textContent = `${currentQuestion + 1} / 20`;
+      document.getElementById('question-text').textContent = q.question;
+      
+      const answersDiv = document.getElementById('answers');
+      answersDiv.innerHTML = q.answers.map((answer, i) => `
+        <div class="answer-option" onclick="selectAnswer(${i})">
+          <div class="answer-letter">${String.fromCharCode(65 + i)}</div>
+          <div class="answer-text">${answer}</div>
+        </div>
+      `).join('');
+      
+      // Restore selected answer if returning to this question
+      if (userAnswers[currentQuestion] !== undefined) {
+        showAnswerFeedback(userAnswers[currentQuestion]);
+      }
+      
+      updateButtons();
+    }
+
+    function selectAnswer(index) {
+      if (answered) return; // Prevent changing answer after feedback
+      
+      selectedAnswer = index;
+      userAnswers[currentQuestion] = index;
+      answered = true;
+      
+      showAnswerFeedback(index);
+      updateButtons();
+    }
+    
+    function showAnswerFeedback(index) {
+      const q = QUESTIONS[currentQuestion];
+      const correctIndex = q.correct;
+      
+      document.querySelectorAll('.answer-option').forEach((el, i) => {
+        el.classList.add('disabled'); // Disable all answers
+        
+        if (i === index) {
+          // Mark the selected answer
+          if (i === correctIndex) {
+            el.classList.add('correct');
+          } else {
+            el.classList.add('incorrect');
+          }
+        }
+        
+        // Always highlight the correct answer
+        if (i === correctIndex) {
+          el.classList.add('correct');
+        }
+      });
+    }
+
+    function updateButtons() {
+      document.getElementById('prev-btn').disabled = currentQuestion === 0;
+      const nextBtn = document.getElementById('next-btn');
+      
+      if (currentQuestion === QUESTIONS.length - 1) {
+        nextBtn.textContent = 'Submit Quiz';
+      } else {
+        nextBtn.textContent = 'Next →';
+      }
+      
+      nextBtn.disabled = selectedAnswer === null && userAnswers[currentQuestion] === undefined;
+    }
+
+    function nextQuestion() {
+      if (currentQuestion < QUESTIONS.length - 1) {
+        currentQuestion++;
+        selectedAnswer = null;
+        loadQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentQuestion > 0) {
+        currentQuestion--;
+        selectedAnswer = null;
+        loadQuestion();
+      }
+    }
+
+    function showResults() {
+      let score = 0;
+      userAnswers.forEach((answer, i) => {
+        if (answer === QUESTIONS[i].correct) score++;
+      });
+      
+      const percentage = Math.round((score / QUESTIONS.length) * 100);
+      const passed = percentage >= 80;
+      
+      document.getElementById('quiz').classList.remove('active');
+      document.getElementById('results').classList.add('active');
+      document.getElementById('score-display').textContent = `${percentage}%`;
+      document.getElementById('score-display').style.color = passed ? '#6fd900' : '#ff4444';
+      
+      if (passed) {
+        document.getElementById('score-label').textContent = `You passed! Great job. (${score}/${QUESTIONS.length} correct)`;
+      } else {
+        document.getElementById('score-label').textContent = `You need 80% to pass. Review the training and try again. (${score}/${QUESTIONS.length} correct)`;
+      }
+    }
+
+    function retakeQuiz() {
+      currentQuestion = 0;
+      userAnswers = [];
+      selectedAnswer = null;
+      document.getElementById('results').classList.remove('active');
+      document.getElementById('quiz').classList.add('active');
+      loadQuestion();
+    }
+
+    function goHome() {
+      window.location.href = '/';
+    }
+  </script>
+</body>
+</html>

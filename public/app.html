@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>XCLSV Ambassador Training Academy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { margin: 0; font-family: 'DM Sans', sans-serif; }
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(200,168,75,0.2); border-radius: 2px; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  
+  <script type="text/babel">
+    const { useState } = React;
+
+    // Module data structure from the document
+    const MODULES_DATA = `${fs.readFileSync('/Users/arya/.openclaw/media/inbound/cc559516-0163-422f-99b6-be2f3b39ddae.docx', 'utf8')}`;
+
+    function App() {
+      const [view, setView] = useState('home'); 
+      const [selectedModule, setSelectedModule] = useState(null);
+
+      return view === 'home' 
+        ? <HomePage setView={setView} setSelectedModule={setSelectedModule} />
+        : <TrainingView module={selectedModule} setView={setView} />;
+    }
+
+    function HomePage({ setView, setSelectedModule }) {
+      return (
+        <div style={{ minHeight: '100vh', background: '#0a0e12', color: '#f0ece4' }}>
+          {/* Header */}
+          <header style={{ borderBottom: '1px solid rgba(255,255,255,0.08)', padding: '20px 40px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div style={{ fontSize: '18px', fontWeight: '600', fontFamily: "'Playfair Display', Georgia, serif" }}>
+              🎯 XCLSV Academy
+            </div>
+            <nav style={{ display: 'flex', gap: '24px' }}>
+              <a href="#quiz" style={{ color: '#8898a8', textDecoration: 'none', fontSize: '14px' }}>Quiz</a>
+              <a href="#leaderboard" style={{ color: '#8898a8', textDecoration: 'none', fontSize: '14px' }}>Leaderboard</a>
+            </nav>
+          </header>
+
+          {/* Hero */}
+          <div style={{ textAlign: 'center', padding: '80px 20px 60px' }}>
+            <div style={{ fontSize: '14px', letterSpacing: '0.2em', color: '#c8a84b', textTransform: 'uppercase', marginBottom: '16px' }}>XCLSV Academy</div>
+            <h1 style={{ fontSize: '42px', fontWeight: '700', marginBottom: '16px', fontFamily: "'Playfair Display', Georgia, serif" }}>
+              Welcome to the<br />Ambassador Academy
+            </h1>
+            <p style={{ fontSize: '18px', color: '#8898a8', maxWidth: '600px', margin: '0 auto' }}>
+              Your journey to becoming an elite brand ambassador starts here.
+            </p>
+          </div>
+
+          {/* Modules */}
+          <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '60px 20px' }}>
+            <h2 style={{ fontSize: '28px', fontWeight: '600', marginBottom: '40px', fontFamily: "'Playfair Display', Georgia, serif" }}>Training Modules</h2>
+            
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '20px' }}>
+              <ModuleCard 
+                icon="📚" 
+                title="General Training" 
+                onClick={() => { setSelectedModule('general'); setView('training'); }}
+              />
+              <ModuleCard icon="👤" title="Your Role" onClick={() => alert('Coming soon')} />
+              <ModuleCard icon="💬" title="Customer Approach" onClick={() => alert('Coming soon')} />
+              <ModuleCard icon="✅" title="Compliance & Rules" onClick={() => alert('Coming soon')} />
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    function ModuleCard({ icon, title, onClick }) {
+      return (
+        <div onClick={onClick} style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '8px', padding: '28px', cursor: 'pointer', transition: 'all 0.2s' }}>
+          <div style={{ fontSize: '36px', marginBottom: '16px' }}>{icon}</div>
+          <h3 style={{ fontSize: '18px', fontWeight: '600', color: '#f0ece4', marginBottom: '12px' }}>{title}</h3>
+          <button style={{ background: 'rgba(200,168,75,0.12)', border: '1px solid rgba(200,168,75,0.3)', borderRadius: '6px', padding: '10px 20px', color: '#c8a84b', fontSize: '13px', cursor: 'pointer', width: '100%' }}>
+            Start
+          </button>
+        </div>
+      );
+    }
+
+    function TrainingView({ module, setView }) {
+      return (
+        <div style={{ minHeight: '100vh', background: '#0a0e12', color: '#f0ece4', padding: '40px' }}>
+          <button onClick={() => setView('home')} style={{ padding: '10px 20px', background: 'rgba(200,168,75,0.12)', border: '1px solid rgba(200,168,75,0.3)', borderRadius: '6px', color: '#c8a84b', cursor: 'pointer' }}>
+            ← Back
+          </button>
+          <h1 style={{ fontSize: '32px', marginTop: '20px' }}>General Training</h1>
+          <p style={{ marginTop: '20px' }}>10 interactive modules with slides will render here...</p>
+        </div>
+      );
+    }
+
+    ReactDOM.render(<App />, document.getElementById('root'));
+  </script>
+</body>
+</html>

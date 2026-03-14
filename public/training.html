@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>General Training - XCLSV Academy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { 
+      background: #000000; 
+      color: #f0ece4; 
+      font-family: 'DM Sans', sans-serif;
+      overflow: hidden;
+    }
+    
+    .app { display: flex; height: 100vh; }
+    
+    /* Sidebar */
+    .sidebar {
+      width: 300px;
+      background: #000000;
+      border-right: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    
+    .sidebar-header {
+      padding: 28px 24px 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    
+    .sidebar-title {
+      font-size: 16px;
+      font-weight: 700;
+      font-family: 'Playfair Display', Georgia, serif;
+      margin-bottom: 4px;
+    }
+    
+    .sidebar-subtitle {
+      font-size: 12px;
+      color: #4a6070;
+    }
+    
+    .sidebar-modules {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 0;
+    }
+    
+    .module-item {
+      padding: 10px 24px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-left: 2px solid transparent;
+      transition: all 0.15s;
+    }
+    
+    .module-item:hover {
+      background: rgba(255,255,255,0.02);
+    }
+    
+    .module-item.active {
+      background: rgba(255,105,180,0.08);
+      border-left-color: #FF69B4;
+    }
+    
+    .module-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+    
+    .module-item.active .module-icon {
+      background: rgba(255,105,180,0.15);
+      border-color: rgba(255,105,180,0.5);
+      color: #FF69B4;
+    }
+    
+    .module-info {
+      flex: 1;
+      min-width: 0;
+    }
+    
+    .module-id {
+      font-size: 11px;
+      color: #3a5060;
+      font-family: monospace;
+      margin-bottom: 2px;
+    }
+    
+    .module-title {
+      font-size: 13px;
+      color: #5a6a7a;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    
+    .module-item.active .module-title {
+      color: #f0ece4;
+      font-weight: 600;
+    }
+    
+    /* Main Content */
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    
+    .topbar {
+      height: 56px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      align-items: center;
+      padding: 0 32px;
+      gap: 16px;
+      background: #000000;
+    }
+    
+    .back-btn {
+      background: transparent;
+      border: none;
+      color: #a8b4c0;
+      cursor: pointer;
+      font-size: 24px;
+      padding: 4px 8px;
+      line-height: 1;
+      transition: all 0.2s;
+    }
+    
+    .back-btn:hover {
+      color: #FF69B4;
+      transform: translateX(-3px);
+    }
+    
+    .topbar-divider {
+      height: 20px;
+      width: 1px;
+      background: rgba(255,255,255,0.08);
+    }
+    
+    .topbar-breadcrumb {
+      font-size: 12px;
+      color: #4a6070;
+    }
+    
+    .topbar-breadcrumb span {
+      color: #FF69B4;
+    }
+    
+    .slide-dots {
+      margin-left: auto;
+      display: flex;
+      gap: 4px;
+    }
+    
+    .slide-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 3px;
+      background: rgba(255,255,255,0.12);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .slide-dot.active {
+      width: 18px;
+      background: #FF69B4;
+    }
+    
+    /* Slide Area */
+    .slide-container {
+      flex: 1;
+      overflow: hidden;
+      position: relative;
+    }
+    
+    .slide-content {
+      height: 100%;
+      overflow-y: auto;
+      padding: 48px 56px;
+    }
+    
+    /* Bottom Nav */
+    .bottom-nav {
+      height: 68px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      align-items: center;
+      padding: 0 56px;
+      gap: 16px;
+      background: #000000;
+    }
+    
+    .nav-btn {
+      padding: 10px 28px;
+      border-radius: 6px;
+      font-size: 13px;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 500;
+      transition: all 0.15s;
+    }
+    
+    .nav-btn.back {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #6a7a8a;
+    }
+    
+    .nav-btn.back:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    
+    .nav-btn.next {
+      background: linear-gradient(135deg, #FF69B4, #FFB6D9);
+      border: none;
+      color: #0d1b2a;
+      font-weight: 700;
+    }
+    
+    .progress-bar-container {
+      flex: 1;
+      height: 2px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 1px;
+    }
+    
+    .progress-bar {
+      height: 100%;
+      background: #FF69B4;
+      border-radius: 1px;
+      transition: width 0.3s;
+    }
+    
+    /* Slide Styles */
+    .slide h2 {
+      font-size: 36px;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 700;
+      color: #f0ece4;
+      line-height: 1.2;
+      margin-bottom: 24px;
+    }
+    
+    .slide h3 {
+      font-size: 20px;
+      color: #FF69B4;
+      margin-top: 32px;
+      margin-bottom: 16px;
+    }
+    
+    .slide p {
+      font-size: 16px;
+      color: #a8b4c0;
+      line-height: 1.75;
+      margin-bottom: 16px;
+    }
+    
+    .slide ul {
+      list-style: none;
+      padding: 0;
+      margin: 16px 0;
+    }
+    
+    .slide li {
+      padding-left: 24px;
+      position: relative;
+      margin-bottom: 12px;
+      font-size: 15px;
+      color: #a8b4c0;
+      line-height: 1.6;
+    }
+    
+    .slide li::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      color: #FF69B4;
+      font-size: 20px;
+    }
+    
+    .accent-bar {
+      width: 40px;
+      height: 3px;
+      background: #FF69B4;
+      margin-bottom: 32px;
+    }
+    
+    .warning-box {
+      background: rgba(255,105,180,0.08);
+      border-left: 3px solid #FF69B4;
+      padding: 20px 24px;
+      margin: 24px 0;
+      border-radius: 0 8px 8px 0;
+    }
+    
+    .warning-box h4 {
+      color: #FF69B4;
+      font-size: 14px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-title">General Training</div>
+        <div class="sidebar-subtitle">Complete Training Program</div>
+      </div>
+      <div class="sidebar-modules" id="sidebar-modules"></div>
+    </div>
+    
+    <!-- Main -->
+    <div class="main">
+      <div class="topbar">
+        <button class="back-btn" onclick="goHome()">←</button>
+        <div class="topbar-divider"></div>
+        <div class="topbar-breadcrumb">
+          <span id="module-id">Page 1</span> · <span id="module-title">Welcome</span>
+        </div>
+        <div class="slide-dots" id="slide-dots"></div>
+      </div>
+      
+      <div class="slide-container">
+        <div class="slide-content" id="slide-content"></div>
+      </div>
+      
+      <div class="bottom-nav">
+        <button class="nav-btn back" id="prev-btn" onclick="prevSlide()">← Back</button>
+        <div class="progress-bar-container">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+        <button class="nav-btn next" id="next-btn" onclick="nextSlide()">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const MODULES = [
+      {
+        id: "Page 1",
+        title: "Welcome & Company Overview",
+        icon: "◈",
+        content: `
+          <div class="accent-bar"></div>
+          <h2>Welcome to XCLSV Media</h2>
+          <p>You're now part of one of the fastest-growing iGaming affiliate and influencer marketing companies in the country. Before your first shift, this training covers everything you need to know to represent XCLSV confidently and get paid.</p>
+        `
+      },
+      {
+        id: "Page 2",
+        title: "Your Role",
+        icon: "👤",
+        content: `
+          <h2>Your Role as an Ambassador</h2>
+          <p>Understanding your core responsibilities at XCLSV events.</p>
+          
+          <h3>Main Responsibilities</h3>
+          <ul>
+            <li>Approach event attendees and introduce them to our sports betting and iGaming partners</li>
+            <li>Guide new users through the sign-up process using the XCLSV QR code portal</li>
+            <li>Track every completed sign-up with a photo and send it to your shift WhatsApp group</li>
+            <li>Represent XCLSV professionally at all times — with staff, bartenders, GMs, and customers</li>
+          </ul>
+        `
+      },
+      {
+        id: "Page 3",
+        title: "Availability & Scheduling",
+        icon: "◷",
+        content: `
+          <h2>How Scheduling Works</h2>
+          <p>Shifts don't get assigned randomly — they start with you filling out your availability.</p>
+          
+          <h3>Filling Out Availability</h3>
+          <ul>
+            <li>Every other week, the availability form will be sent in your regional WhatsApp chat</li>
+            <li>Fill out your availability by the deadline (the sooner the better!)</li>
+            <li>Have WhatsApp notifications ON!!</li>
+          </ul>
+          
+          <h3>Confirming Shifts</h3>
+          <p>If you are scheduled, you will be put into a WhatsApp chat with the date, time, and location of the shift.</p>
+          <ul>
+            <li>You MUST CONFIRM if you can OR cannot make the shift the day the shift is sent out</li>
+            <li>If you cannot make it, you MUST let us know so we can find a replacement</li>
+            <li>We expect a response within 1-2 days from our initial message</li>
+          </ul>
+          
+          <div class="warning-box">
+            <h4>Critical</h4>
+            <p>Have WhatsApp notifications ON!!! We expect a response within 1-2 days from our initial message.</p>
+          </div>
+        `
+      },
+      {
+        id: "Page 4",
+        title: "Day-of-Event Protocol",
+        icon: "◉",
+        content: `
+          <h2>Event Day — Step by Step</h2>
+          <p>On the day of the event, the Ambassador Manager shares all relevant information in the WhatsApp group.</p>
+          
+          <h3>What the Manager Shares</h3>
+          <ul>
+            <li>Dress code</li>
+            <li>Location and time</li>
+            <li>Rewards and apps being promoted</li>
+            <li>Point of contact</li>
+            <li>Any additional important notes</li>
+          </ul>
+          
+          <h3>During the Event</h3>
+          <ul>
+            <li>Ambassadors are expected to keep their phones accessible, as updates may be requested during the event</li>
+            <li>Eating and drinking are not allowed during events unless otherwise advised</li>
+            <li>Parking, travel costs, and food/drinks are not covered unless explicitly stated</li>
+            <li>Professionalism and friendly tone must be kept at all times with XCLSV staff, ambassadors, leads, bartenders, general managers, and all interactions</li>
+          </ul>
+        `
+      },
+      {
+        id: "Page 5",
+        title: "Dress Code & Appearance",
+        icon: "◻",
+        content: `
+          <h2>Look the Part</h2>
+          <p>You are the face of XCLSV and of our clients at every event. How you present yourself matters.</p>
+          
+          <h3>What to Wear</h3>
+          <ul>
+            <li>XCLSV T-Shirt - Before you receive your employee shirt, you can wear a plain black shirt</li>
+            <li>You will receive a badge</li>
+            <li>Appropriate black colored bottoms - Black slacks, leggings, jeans, shorts, skirts are all okay as long as they are not too short or falling off</li>
+            <li>Look presentable! Showered, dressed appropriately, full and rested (eat prior to event)</li>
+            <li>Comfortable shoes - You will be on your feet!</li>
+          </ul>
+          
+          <h3>Not Allowed</h3>
+          <ul>
+            <li>Sweatpants</li>
+            <li>Basketball shorts</li>
+            <li>Jerseys</li>
+            <li>Hats (unless weather permitting)</li>
+          </ul>
+        `
+      },
+      {
+        id: "Page 6",
+        title: "Pay & Banking Setup",
+        icon: "◈",
+        content: `
+          <h2>How You Get Paid</h2>
+          <p>You are paid per verified sign-up. Every completed sign-up you track correctly puts money in your account.</p>
+          
+          <h3>Pay Schedule</h3>
+          <ul>
+            <li>The pay period is Monday - Sunday</li>
+            <li>Payday is on ✨✨ Friday weekly</li>
+            <li>Events & Solos are paid per sign up $30</li>
+            <li>Unless the team advises otherwise, all events are paid per sign up</li>
+          </ul>
+          
+          <div class="warning-box">
+            <h4>Before Your First Shift</h4>
+            <p>HomeBase & banking information set up must be completed in order for the payments to be processed properly.</p>
+          </div>
+        `
+      },
+      {
+        id: "Page 7",
+        title: "Performance Standards",
+        icon: "◎",
+        content: `
+          <h2>How You're Evaluated</h2>
+          <p>Ambassador performance is reviewed on a regular cycle.</p>
+          
+          <h3>Review Schedule</h3>
+          <ul>
+            <li>Ambassador performance is reviewed bi-weekly, and monthly</li>
+            <li>Reviews are based on responsiveness, availability, sign-up numbers, and overall attitude and professionalism</li>
+            <li>These evaluations determine whether the partnership continues</li>
+            <li>XCLSV may decide at any time whether to move forward</li>
+          </ul>
+        `
+      },
+      {
+        id: "Page 8",
+        title: "Customer Approach",
+        icon: "💬",
+        content: `
+          <h2>Pitches & Roleplays</h2>
+          <p>You have seconds to make a first impression. These pitches are your starting points — memorize them, then make them your own.</p>
+          
+          <h3>Pitch #1 - General Approach</h3>
+          <p><strong>"Hi, I'm (Introduce yourself), how are you doing today? --- Great! I am here partnered with this bar/event today and a few iGaming companies. Have you done any sports betting or mobile gambling?"</strong></p>
+          
+          <h3>Pitch #2 - Game Day</h3>
+          <p><strong>"Hi, I'm (Introduce yourself). Have you guys placed your bets on the _____ game yet? Well I am here working with a few sports betting apps today and we have great promotions for new customers."</strong></p>
+          
+          <h3>If They Say No</h3>
+          <p>"Well, I have a great offer for first time users! If you sign up with us today and place minimum bet of $10 you will get a $30 GC on us, how does that sound?"</p>
+          
+          <h3>If They Say Yes</h3>
+          <p>"Awesome, what apps have you signed up for? Okay we have other apps as well, and if you sign up with us today for an app that you don't have and place minimum bet of $10 you will get a $30 GC on us, how does that sound?"</p>
+        `
+      },
+      {
+        id: "Page 9",
+        title: "The Sign-Up Process",
+        icon: "◑",
+        content: `
+          <h2>How to Sign Up for an App</h2>
+          <p>This is what you're here to do. Learn this process cold.</p>
+          
+          <h3>The Sign-Up Flow</h3>
+          <ul>
+            <li><strong>Step 1:</strong> Patron scans the QR code (MUST BE NEW USERS ONLY!)</li>
+            <li><strong>Step 2:</strong> Fill out the initial form with name, email, and current state</li>
+            <li><strong>Step 3:</strong> Make sure they put the state you are currently in on this page, so that it shows the correct apps</li>
+            <li><strong>Step 4:</strong> Select the app they want to sign up for (Review the offers showing for each app)</li>
+            <li><strong>Step 5:</strong> Go through the sign up on the web browser and THEN download the app, make the deposit, and place the bet</li>
+          </ul>
+          
+          <h3>Be Aware - Give Them Reminders</h3>
+          <ul>
+            <li>Use their legal name (example: if their name is Marcus, they can't put Mark)</li>
+            <li>Use the address that is on their government ID... even if they don't currently live there</li>
+            <li>Double check that all of their information is correct</li>
+            <li>Tell them they will need to REMEMBER their password to log into the app</li>
+            <li>Make sure they download the correct app!</li>
+            <li>Credit cards are NOT accepted. We recommend paying directly through their banking information or with Debit Cards</li>
+          </ul>
+          
+          <h3>Tracking Sign Ups</h3>
+          <p>Once they have completed the sign up process and placed their first bet, you will take a photo of the bet that was placed and send it in the WhatsApp group for that shift along with:</p>
+          <ul>
+            <li>First & Last Name</li>
+            <li>Email Address</li>
+            <li>App name</li>
+            <li>Picture of the bet/game played</li>
+          </ul>
+        `
+      },
+      {
+        id: "Page 10",
+        title: "Real Money vs. Social Apps",
+        icon: "◪",
+        content: `
+          <h2>Know Your Products</h2>
+          <p>One of the most common and costly ambassador mistakes is not knowing the difference between app categories.</p>
+          
+          <h3>Real Money Gaming (RMG)</h3>
+          <ul>
+            <li>Age 21+ ONLY</li>
+            <li>Apps: DraftKings, FanDuel, Caesars</li>
+            <li>Government ID verification required</li>
+            <li>Deposit required (debit/bank — NO credit cards)</li>
+            <li>Must place a real bet to count as verified</li>
+          </ul>
+          
+          <h3>Social Gaming</h3>
+          <ul>
+            <li>Age 18+ (not 21!)</li>
+            <li>Apps: Wild Vegas, RealPrize, Underdog</li>
+            <li>Email verification only</li>
+            <li>Spend Sweepcoins (SC) — NOT Gold Coins</li>
+            <li>No deposit required</li>
+          </ul>
+        `
+      },
+      {
+        id: "Page 11",
+        title: "Compliance & Rules",
+        icon: "✅",
+        content: `
+          <h2>Legal Requirements & Do's/Don'ts</h2>
+          
+          <h3>Age Requirements</h3>
+          <ul>
+            <li>Real Money Gaming (DraftKings, FanDuel, Caesars) requires age 21+</li>
+            <li>Social Gaming apps (Wild Vegas, RealPrize) require age 18+</li>
+            <li>Always verify before starting the sign-up process</li>
+          </ul>
+          
+          <h3>Payment Methods</h3>
+          <ul>
+            <li>Debit cards and bank accounts are accepted</li>
+            <li>Credit cards are NOT accepted for RMG apps</li>
+            <li>Make sure customers know this before they attempt to deposit</li>
+          </ul>
+          
+          <h3>Required Information</h3>
+          <ul>
+            <li>Legal first and last name (exactly as it appears on government ID — no nicknames)</li>
+            <li>Email address</li>
+            <li>Current state (must match where they physically are)</li>
+            <li>For RMG apps: government ID verification</li>
+            <li>Remind them to use their ID address, not current address if different</li>
+          </ul>
+          
+          <h3>Tracking Sign-Ups</h3>
+          <p>After the customer places a bet (RMG) or spends Sweepcoins (Social), take a photo of their screen showing the placed bet or game activity. Send it to your shift WhatsApp group with: First & Last Name, Email Address, and App Name.</p>
+          
+          <div class="warning-box">
+            <h4>Critical</h4>
+            <p>Sign-ups without photo proof sent to the group do NOT count — no exceptions.</p>
+          </div>
+        `
+      },
+      {
+        id: "Page 12",
+        title: "First Shift Checklist",
+        icon: "✓",
+        content: `
+          <h2>Your First Shift — Everything You Need</h2>
+          <p>Read this carefully and complete every item before you walk through the event doors.</p>
+          
+          <h3>Before the Event</h3>
+          <ul>
+            <li>Confirm your shift in the WhatsApp group</li>
+            <li>Review which apps are active for this event</li>
+            <li>HomeBase account set up and banking information entered</li>
+            <li>Phone fully charged</li>
+            <li>Dressed per the dress code — XCLSV shirt or plain black, black bottoms, badge ready</li>
+            <li>Ate before leaving — you cannot eat during the shift</li>
+          </ul>
+          
+          <h3>On Arrival</h3>
+          <ul>
+            <li>Find the on-site manager and check in immediately — before approaching any customers</li>
+            <li>Confirm event details: active apps, point of contact, any venue-specific rules</li>
+          </ul>
+          
+          <h3>During the Shift</h3>
+          <ul>
+            <li>Approach customer using Pitch 1 or Pitch 2</li>
+            <li>Confirm customer is a new user before starting</li>
+            <li>Confirm age — 21+ for RMG, 18+ for Social</li>
+            <li>Walk through full sign-up flow on the QR portal</li>
+            <li>Take photo of placed bet or game activity</li>
+            <li>Send photo + name, email, app to shift WhatsApp group immediately</li>
+          </ul>
+          
+          <h3>After the Event</h3>
+          <ul>
+            <li>Confirm all tracking photos and info sent to shift WhatsApp group</li>
+            <li>Upload all event reward receipts to RAMP</li>
+            <li>Note any recurring issues or questions to flag to your manager</li>
+          </ul>
+        `
+      }
+    ];
+
+    let currentModuleIndex = 0;
+
+    function init() {
+      renderSidebar();
+      loadModule(0);
+    }
+
+    function renderSidebar() {
+      const container = document.getElementById('sidebar-modules');
+      container.innerHTML = MODULES.map((m, i) => `
+        <div class="module-item ${i === 0 ? 'active' : ''}" onclick="loadModule(${i})">
+          <div class="module-icon">${m.icon}</div>
+          <div class="module-info">
+            <div class="module-id">${m.id}</div>
+            <div class="module-title">${m.title}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function loadModule(index) {
+      currentModuleIndex = index;
+      
+      document.querySelectorAll('.module-item').forEach((el, i) => {
+        el.classList.toggle('active', i === index);
+      });
+      
+      const module = MODULES[index];
+      document.getElementById('module-id').textContent = module.id;
+      document.getElementById('module-title').textContent = module.title;
+      document.getElementById('slide-content').innerHTML = `<div class="slide">${module.content}</div>`;
+      
+      updateProgress();
+      updateButtons();
+    }
+
+    function updateProgress() {
+      const progress = ((currentModuleIndex + 1) / MODULES.length) * 100;
+      document.getElementById('progress-bar').style.width = progress + '%';
+    }
+
+    function updateButtons() {
+      const prevBtn = document.getElementById('prev-btn');
+      const nextBtn = document.getElementById('next-btn');
+      
+      prevBtn.disabled = currentModuleIndex === 0;
+      
+      const isLastModule = currentModuleIndex === MODULES.length - 1;
+      nextBtn.textContent = isLastModule ? 'Complete Training ✓' : 'Next Module →';
+    }
+
+    function nextSlide() {
+      if (currentModuleIndex < MODULES.length - 1) {
+        loadModule(currentModuleIndex + 1);
+      } else {
+        alert('Training complete! 🎉');
+        goHome();
+      }
+    }
+
+    function prevSlide() {
+      if (currentModuleIndex > 0) {
+        loadModule(currentModuleIndex - 1);
+      }
+    }
+
+    function goHome() {
+      window.location.href = '/';
+    }
+
+    init();
+  </script>
+</body>
+</html>
