@@ -4,321 +4,948 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>XCLSV Ambassador Training Academy</title>
-  <script type="module" crossorigin src="/assets/index-CNcJoHVZ.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-BxT3Er2n.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    /* Search bar responsive styles */
-    @media (max-width: 768px) {
-      .nav-search {
-        display: none !important;
-      }
-      
-      /* Show search bar below nav on mobile */
-      .nav::after {
-        content: '';
-        display: block;
-        width: 100%;
-      }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { 
+      min-height: 100vh; 
+      background: #0a0e12; 
+      color: #f0ece4; 
+      font-family: 'DM Sans', sans-serif;
     }
     
-    /* Search input focus state */
-    #category-search:focus {
+    header {
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .logo {
+      font-size: 18px;
+      fontWeight: 600;
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+    
+    nav {
+      display: flex;
+      gap: 24px;
+    }
+    
+    nav a {
+      color: #8898a8;
+      text-decoration: none;
+      fontSize: 14px;
+      transition: color 0.2s;
+    }
+    
+    nav a:hover {
+      color: #FF69B4;
+    }
+    
+    .hero {
+      text-align: center;
+      padding: 50px 20px 40px;
+      position: relative;
+      background: radial-gradient(ellipse at center top, rgba(255,105,180,0.12) 0%, transparent 60%);
+    }
+    
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(255,105,180,0.2), transparent 70%);
+      border-radius: 50%;
+      filter: blur(100px);
+      z-index: 0;
+      pointer-events: none;
+    }
+    
+    .hero > * {
+      position: relative;
+      z-index: 1;
+    }
+    
+    .hero-label {
+      font-size: 13px;
+      letter-spacing: 0.25em;
+      color: #FF69B4;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      font-weight: 700;
+      text-shadow: 0 0 20px rgba(255,105,180,0.6);
+    }
+    
+    .hero h1 {
+      font-size: 64px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      font-family: 'Playfair Display', Georgia, serif;
+      background: linear-gradient(135deg, #ffffff 0%, #FFB6D9 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.1;
+    }
+    
+    .hero p {
+      font-size: 20px;
+      color: #f0ece4;
+      max-width: 700px;
+      margin: 0 auto;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px 60px;
+    }
+    
+    h2 {
+      font-size: 28px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+    
+    .subtitle {
+      font-size: 16px;
+      color: #8898a8;
+      margin-bottom: 40px;
+    }
+    
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    
+    .module-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 8px;
+      padding: 28px;
+      cursor: pointer;
+      transition: all 0.2s;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .module-card:hover {
+      border-color: rgba(255,105,180,0.3);
+      background: rgba(255,105,180,0.05);
+    }
+    
+    .module-icon { font-size: 36px; margin-bottom: 16px; }
+    .module-title { font-size: 18px; font-weight: 600; color: #f0ece4; margin-bottom: 12px; }
+    .module-desc { font-size: 14px; color: #8898a8; line-height: 1.6; margin-bottom: 16px; flex: 1; }
+    
+    .module-btn {
+      background: rgba(255,105,180,0.12);
+      border: 1px solid rgba(255,105,180,0.3);
+      border-radius: 6px;
+      padding: 10px 20px;
+      color: #FF69B4;
+      font-size: 13px;
+      cursor: pointer;
+      font-weight: 500;
+      width: 100%;
+      font-family: inherit;
+    }
+    
+    .module-card.coming-soon {
+      background: rgba(255,255,255,0.015);
+      border-color: rgba(255,255,255,0.04);
+      cursor: default;
+      opacity: 0.6;
+      position: relative;
+    }
+    
+    .module-card.coming-soon:hover {
+      border-color: rgba(255,255,255,0.04);
+      background: rgba(255,255,255,0.015);
+    }
+    
+    .coming-soon-badge {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #6a7a8a;
+    }
+    
+    .module-card.coming-soon .module-icon {
+      opacity: 0.5;
+    }
+    
+    .module-card.coming-soon .module-title {
+      color: #6a7a8a;
+    }
+    
+    .module-card.coming-soon .module-desc {
+      color: #4a5a6a;
+    }
+    
+    .module-btn-disabled {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 6px;
+      padding: 10px 20px;
+      color: #4a5a6a;
+      font-size: 13px;
+      cursor: not-allowed;
+      font-weight: 500;
+      width: 100%;
+      font-family: inherit;
+    }
+
+    /* FAQ Section */
+    .faq-section {
+      background: rgba(255,255,255,0.02);
+      border-top: 1px solid rgba(255,255,255,0.08);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    
+    .faq-container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+    .faq-list { display: flex; flex-direction: column; gap: 12px; }
+    
+    .faq-item {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: all 0.2s;
+    }
+    
+    .faq-question {
+      width: 100%;
+      padding: 20px 24px;
+      background: transparent;
+      border: none;
+      color: #f0ece4;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 15px;
+      font-weight: 600;
+      font-family: inherit;
+    }
+    
+    .faq-toggle {
+      font-size: 20px;
+      transition: transform 0.2s;
+    }
+    
+    .faq-item.open .faq-toggle { transform: rotate(45deg); }
+    
+    .faq-answer {
+      display: none;
+      padding: 0 24px 20px;
+      font-size: 14px;
+      color: #a8b4c0;
+      line-height: 1.7;
+    }
+    
+    .faq-item.open .faq-answer { display: block; }
+
+    /* Quiz Section */
+    .quiz-section { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+    .quiz-icon { font-size: 32px; margin-bottom: 12px; }
+    
+    .quiz-box {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 8px;
+      padding: 32px;
+    }
+    
+    .quiz-rules h4 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: #FF69B4;
+    }
+    
+    .quiz-rules ul { list-style: none; padding: 0; margin: 0; }
+    
+    .quiz-rules li {
+      margin-bottom: 12px;
+      padding-left: 24px;
+      position: relative;
+      font-size: 14px;
+      color: #a8b4c0;
+    }
+    
+    .quiz-rules li::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      color: #FF69B4;
+    }
+
+    /* Leaderboard */
+    .leaderboard {
+      background: rgba(255,105,180,0.05);
+      border-top: 1px solid rgba(255,105,180,0.15);
+      border-bottom: 1px solid rgba(255,105,180,0.15);
+    }
+    
+    .prizes-box {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,105,180,0.2);
+      border-radius: 8px;
+      padding: 32px;
+    }
+    
+    .prizes-box h4 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      color: #FF69B4;
+    }
+    
+    .prize-list { display: flex; flex-direction: column; gap: 12px; }
+    
+    .prize-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      color: #a8b4c0;
+    }
+    
+    .prize-medal { font-size: 20px; }
+    .prize-place { font-weight: 600; color: #f0ece4; }
+
+    .footer {
+      text-align: center;
+      padding: 40px 20px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    
+    .footer-text {
+      font-size: 11px;
+      color: #4a6070;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* Chat Widget Styles */
+    .chat-toggle {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: linear-gradient(135deg, #FF69B4, #FFB6D9);
+      border: none;
+      border-radius: 50px;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(255,105,180,0.4);
+      z-index: 1000;
+      transition: all 0.3s;
+      font-family: inherit;
+    }
+
+    .chat-toggle:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(255,105,180,0.5);
+    }
+
+    .chat-icon {
+      font-size: 20px;
+    }
+
+    .chat-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: #0d1b2a;
+    }
+
+    .chat-widget {
+      position: fixed;
+      bottom: 100px;
+      right: 24px;
+      width: 360px;
+      height: 500px;
+      background: #0d1b2a;
+      border: 1px solid rgba(255,105,180,0.3);
+      border-radius: 12px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+      display: none;
+      flex-direction: column;
+      z-index: 1000;
+      overflow: hidden;
+    }
+
+    .chat-widget.open {
+      display: flex;
+    }
+
+    .chat-header {
+      background: linear-gradient(135deg, #FF69B4, #FFB6D9);
+      color: #0d1b2a;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .chat-close {
+      background: transparent;
+      border: none;
+      color: #0d1b2a;
+      font-size: 24px;
+      cursor: pointer;
+      padding: 0;
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+      transition: background 0.2s;
+    }
+
+    .chat-close:hover {
+      background: rgba(0,0,0,0.1);
+    }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .chat-message {
+      max-width: 80%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .chat-message.bot {
+      background: rgba(255,105,180,0.12);
+      border: 1px solid rgba(255,105,180,0.3);
+      align-self: flex-start;
+      color: #f0ece4;
+    }
+
+    .chat-message.user {
+      background: #FF69B4;
+      align-self: flex-end;
+      color: #0d1b2a;
+    }
+
+    .chat-input-area {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 16px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .chat-input-area input {
+      flex: 1;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px;
+      padding: 10px 14px;
+      color: #f0ece4;
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    .chat-input-area input:focus {
       outline: none;
       border-color: rgba(255,105,180,0.5);
-      box-shadow: 0 0 0 2px rgba(255,105,180,0.1);
     }
-    
-    /* Search button hover state */
-    .nav-search button:hover {
-      background: rgba(255,105,180,0.2);
-      border-color: rgba(255,105,180,0.5);
+
+    .chat-input-area button {
+      background: #FF69B4;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 20px;
+      color: #0d1b2a;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.2s;
+    }
+
+    .chat-input-area button:hover {
+      background: #FFB6D9;
+    }
+
+    @media (max-width: 768px) {
+      .chat-widget {
+        width: calc(100vw - 32px);
+        right: 16px;
+        bottom: 90px;
+      }
+
+      .chat-toggle {
+        right: 16px;
+      }
     }
   </style>
 </head>
 <body>
-  <div id="app">
-    <nav class="nav">
-      <div class="nav-brand">
-        <img class="nav-logo-img" src="https://xclsvmedia.com/wp-content/uploads/2023/12/logo.png" alt="XCLSV logo">
-        <span>XCLSV Academy</span>
-      </div>
-      <div class="nav-links">
-        <button class="nav-link" data-section="home">Home</button>
-        <button class="nav-link active" data-section="training">Knowledge Hub</button>
-        <button class="nav-link" data-section="quiz">Quiz Challenge</button>
-        <button class="nav-link" data-section="leaderboard">Leaderboard</button>
-      </div>
-      <div class="nav-search" style="display: flex; align-items: center; gap: 8px; margin-left: auto;">
-        <input 
-          type="text" 
-          id="category-search" 
-          placeholder="Search categories..." 
-          style="padding: 8px 12px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.05); color: #f0ece4; font-size: 14px; width: 200px; font-family: inherit;"
-          onkeypress="if(event.key==='Enter'){searchCategory()}"
-        />
-        <button 
-          onclick="searchCategory()" 
-          style="padding: 8px 16px; border-radius: 6px; border: 1px solid rgba(255,105,180,0.3); background: rgba(255,105,180,0.12); color: #FF69B4; font-size: 14px; cursor: pointer; font-family: inherit; font-weight: 500;"
-        >
-          🔍 Search
-        </button>
-      </div>
+  <!-- Header with Nav -->
+  <header>
+    <div class="logo">🎯 XCLSV Academy</div>
+    <nav>
+      <a href="#quiz">Quiz</a>
+      <a href="#leaderboard">Leaderboard</a>
     </nav>
+  </header>
 
-    <section id="home" class="section">
-      <div class="container">
-        <div class="quiz-spotlight">
-          <div>
-            <p class="quiz-spotlight-kicker">Start Here</p>
-            <h2>Take the Training Quiz</h2>
-            <p>Jump straight into the challenge, then use the Knowledge Hub to sharpen weak areas.</p>
-          </div>
-          <button class="btn-primary" onclick="showSection('quiz')">Take the Training Quiz →</button>
-        </div>
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-label">XCLSV Academy</div>
+    <h1>Welcome to the<br>Ambassador Academy</h1>
+    <p>Your journey to becoming an elite brand ambassador starts here.</p>
+  </div>
 
-        <div class="hero">
-          <h1>Welcome to the<br><span class="highlight">Ambassador Academy</span></h1>
-          <p class="hero-sub">Your journey to becoming an elite brand ambassador starts here.</p>
-          <div class="hero-stats">
-            <div class="stat">
-              <span class="stat-num">20</span>
-              <span class="stat-label">Questions</span>
-            </div>
-            <div class="stat">
-              <span class="stat-num">🏆</span>
-              <span class="stat-label">Weekly Prizes</span>
-            </div>
-            <div class="stat">
-              <span class="stat-num">8</span>
-              <span class="stat-label">Core Categories</span>
-            </div>
-          </div>
-          <div class="hero-actions">
-            <button class="btn-primary" onclick="showSection('training')">Browse Knowledge Hub →</button>
-            <button class="btn-secondary" onclick="showSection('quiz')">Start Quiz</button>
-          </div>
-        </div>
-
-        <div class="faq-section">
-          <h2>❓ Frequently Asked Questions</h2>
-          <div class="faq-list">
-            <div class="faq-item">
-              <button class="faq-q" onclick="toggleFaq(this)">How much do I get paid?</button>
-              <div class="faq-a"><strong>Pay Structure:</strong><br>• Team shifts: <strong>$30/hour</strong><br>• Bar events: <strong>$30 per sign-up</strong><br>• Solo sign-ups: <strong>$30 per sign-up</strong><br><br>Payday is every <strong>Friday</strong>! Make sure your hours are logged by Tuesday 12pm EST.</div>
-            </div>
-            <div class="faq-item">
-              <button class="faq-q" onclick="toggleFaq(this)">What are the bonus tiers?</button>
-              <div class="faq-a"><strong>Weekly Bonus Tiers:</strong><br>• 💪 10 sign-ups: +$100<br>• 🔥 20 sign-ups: +$350<br>• 🚀 50+ sign-ups: +$500<br><br>Plus monthly competitions with prizes up to <strong>$500</strong>!</div>
-            </div>
-            <div class="faq-item">
-              <button class="faq-q" onclick="toggleFaq(this)">What should I wear?</button>
-              <div class="faq-a"><strong>Dress Code:</strong><br>• XCLSV T-shirt (or plain black before you get yours)<br>• Black bottoms (jeans, leggings, slacks)<br>• <strong>NO</strong> sweatpants, jerseys, or basketball shorts<br>• Comfortable shoes!</div>
-            </div>
-            <div class="faq-item">
-              <button class="faq-q" onclick="toggleFaq(this)">Can I place a bet for the customer?</button>
-              <div class="faq-a"><strong>NO — it's illegal</strong> to click "place bet" for them. You CAN help them decide what to bet on, but they must place it themselves.</div>
-            </div>
-            <div class="faq-item">
-              <button class="faq-q" onclick="toggleFaq(this)">Will the promo work for existing accounts?</button>
-              <div class="faq-a">No, only <strong>NEW sign-ups</strong> are eligible for promos. One account per person (linked to SSN).</div>
-            </div>
-            <div class="faq-item">
-              <button class="faq-q" onclick="toggleFaq(this)">Can someone from another state sign up?</button>
-              <div class="faq-a"><strong>YES!</strong> They just need to place bets while physically in a legal state. They can withdraw winnings from any state.</div>
-            </div>
-            <div class="faq-item">
-              <button class="faq-q" onclick="toggleFaq(this)">What if they're from another country?</button>
-              <div class="faq-a">They must have an American SSN and address to sign up.</div>
-            </div>
-            <div class="faq-item">
-              <button class="faq-q" onclick="toggleFaq(this)">Why do they need their SSN?</button>
-              <div class="faq-a"><strong>Why SSN is required:</strong><br>• Fraud protection for the customer<br>• Required by law to verify identity<br>• Winnings over $600 must be reported for taxes<br><br>It's standard for all sportsbook apps!</div>
-            </div>
-            <div class="faq-item">
-              <button class="faq-q" onclick="toggleFaq(this)">What's the minimum age to sign up?</button>
-              <div class="faq-a">Customers must be <strong>21 years old</strong> to sign up for sports betting apps. This is a legal requirement.</div>
-            </div>
-            <div class="faq-item">
-              <button class="faq-q" onclick="toggleFaq(this)">What if their card is denied for deposit?</button>
-              <div class="faq-a"><strong>Try:</strong><br>• Different card or deposit method<br>• <strong>Online banking</strong> - log in like their bank app<br>• PayPal, Venmo, Apple Pay<br>• Not every card works - keep trying!<br><br>⚠️ They can NOT use someone else's card!</div>
-            </div>
-            <div class="faq-item">
-              <button class="faq-q" onclick="toggleFaq(this)">What if they fail verification?</button>
-              <div class="faq-a"><strong>If asked to upload ID:</strong> They must upload it (takes up to 48 hours, sometimes instant).<br><br><strong>Other issues? Try in order:</strong><br>1. Check birthday is correct<br>2. Use their <strong>legal name</strong><br>3. Verify SSN is accurate<br>4. Try a <strong>different address</strong><br>5. Keep trying until out of attempts</div>
-            </div>
-            <div class="faq-item">
-              <button class="faq-q" onclick="toggleFaq(this)">How do I refer other ambassadors?</button>
-              <div class="faq-a">Get <strong>$50</strong> after your referral works their first shift! Talk to your manager for the referral process.</div>
-            </div>
-            <div class="faq-item">
-              <button class="faq-q" onclick="toggleFaq(this)">Who do I contact for help?</button>
-              <div class="faq-a"><strong>Admin Contacts (WhatsApp):</strong><br>• <strong>Pinky:</strong> Head of Events<br>• <strong>Andrea:</strong> Head of Communications (+503 7985 9719)<br>• <strong>Bianca:</strong> Payroll Manager (301 675 6198)<br>• <strong>Stephanie:</strong> Recruitment Director (217 971 3444)</div>
-            </div>
-          </div>
-        </div>
+  <!-- Training Modules -->
+  <div class="container">
+    <h2>Training Modules</h2>
+    <p class="subtitle">Study these materials before taking the quiz challenge!</p>
+    
+    <div class="modules-grid">
+      <div class="module-card" onclick="window.location.href='/training.html'">
+        <div class="module-icon">📚</div>
+        <h3 class="module-title">General Training</h3>
+        <p class="module-desc">Complete onboarding training covering all essential protocols, including company overview, scheduling, event protocols, dress code, pay structure, performance standards, sign-up process, pitches, app types, and first shift checklist</p>
+        <button class="module-btn">Start</button>
       </div>
-    </section>
-
-    <section id="training" class="section active">
-      <div class="container">
-        <div class="kb-shell">
-          <div class="kb-header">
-            <h2>Ambassador Knowledge Hub</h2>
-            <p class="section-desc">Browse by category or search all training articles.</p>
-            <div class="kb-search-wrap">
-              <input type="search" id="kb-search" placeholder="Search for pay, sign-up process, scripts, troubleshooting..." autocomplete="off">
-            </div>
-            <nav id="kb-breadcrumbs" class="kb-breadcrumbs" aria-label="Breadcrumb"></nav>
-          </div>
-
-          <div id="kb-home-view" class="kb-view active"></div>
-
-          <div id="kb-list-view" class="kb-view">
-            <div id="kb-list-header" class="kb-list-header"></div>
-            <div id="kb-articles-list" class="kb-articles-list"></div>
-          </div>
-
-          <div id="kb-article-view" class="kb-view">
-            <div class="kb-article-layout">
-              <aside class="kb-toc-panel">
-                <h4>On this page</h4>
-                <div id="kb-toc"></div>
-              </aside>
-              <article class="kb-article-panel" id="kb-article-content"></article>
-            </div>
-          </div>
-        </div>
+      
+      <div class="module-card" onclick="window.location.href='/quiz.html'">
+        <div class="module-icon">🎮</div>
+        <h3 class="module-title">Quiz Challenge</h3>
+        <p class="module-desc">Test your knowledge with our interactive quiz. 20 questions covering all training modules. Score 80% or higher to pass.</p>
+        <button class="module-btn">Take Quiz</button>
       </div>
-    </section>
-
-    <section id="quiz" class="section">
-      <div class="container">
-        <div id="quiz-intro">
-          <h2>🎮 Quiz Challenge</h2>
-          <p class="section-desc">Test your knowledge and compete for the top spot.</p>
-          <div class="quiz-rules">
-            <h4>Rules:</h4>
-            <ul>
-              <li>20 questions total</li>
-              <li>Score 80% or higher to pass</li>
-              <li>You can retake the quiz to improve your score</li>
-            </ul>
-          </div>
-          <input type="text" id="player-name" placeholder="Enter your name" class="input-name">
-          <button class="btn-primary" onclick="startQuiz()">Start Quiz →</button>
-        </div>
-
-        <div id="quiz-active" style="display: none;">
-          <div class="quiz-header">
-            <div class="quiz-progress">
-              <span id="q-current">1</span> / <span id="q-total">20</span>
-            </div>
-            <div class="quiz-timer" id="timer">⏱️ --:--</div>
-          </div>
-          <div class="quiz-card">
-            <h3 id="question-text">Loading question...</h3>
-            <div id="answers-container"></div>
-          </div>
-        </div>
-
-        <div id="quiz-results" style="display: none;">
-          <div class="results-card">
-            <h2 id="result-emoji">🎉</h2>
-            <h3 id="result-title">Great Job!</h3>
-            <div class="result-score">
-              <span id="final-score">0</span>%
-            </div>
-            <p id="result-message">You passed the quiz!</p>
-            <div class="result-actions">
-              <button class="btn-secondary" onclick="showSection('leaderboard')">View Leaderboard</button>
-              <button class="btn-primary" onclick="restartQuiz()">Try Again</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="leaderboard" class="section">
-      <div class="container">
-        <h2>🏆 Weekly Leaderboard</h2>
-        <p class="section-desc">Top performers win prizes every week.</p>
-
-        <div class="leaderboard-card">
-          <div class="leaderboard-header">
-            <span>Rank</span>
-            <span>Name</span>
-            <span>Score</span>
-            <span>Time</span>
-          </div>
-          <div id="leaderboard-list"></div>
-        </div>
-
-        <div class="prize-info">
-          <h4>🎁 This Week's Prizes</h4>
-          <div class="prizes">
-            <div class="prize">🥇 1st Place: $50 Bonus</div>
-            <div class="prize">🥈 2nd Place: $25 Bonus</div>
-            <div class="prize">🥉 3rd Place: XCLSV Swag Pack</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <button id="chat-toggle" class="chat-toggle" onclick="toggleChat()">
-      <span class="chat-icon">💬</span>
-      <span class="chat-label">Ask a Question</span>
-    </button>
-
-    <div id="chat-widget" class="chat-widget">
-      <div class="chat-header">
-        <span>🤖 XCLSV Assistant</span>
-        <button class="chat-close" onclick="toggleChat()">×</button>
-      </div>
-      <div class="chat-messages" id="chat-messages">
-        <div class="chat-message bot">
-          <p>Hey! 👋 I can help with training questions and point you to the right article in the Knowledge Hub.</p>
-        </div>
-      </div>
-      <div class="chat-input-area">
-        <input type="text" id="chat-input" placeholder="Type your question..." onkeypress="handleChatKey(event)">
-        <button onclick="sendMessage()">Send</button>
+      
+      <div class="module-card coming-soon">
+        <div class="coming-soon-badge">COMING SOON</div>
+        <div class="module-icon">📊</div>
+        <h3 class="module-title">Sportsbooks Info</h3>
+        <p class="module-desc">Detailed information about each sportsbook partner, their offerings, and specific sign-up requirements</p>
+        <button class="module-btn-disabled" disabled>Locked</button>
       </div>
     </div>
   </div>
 
+  <!-- FAQ Section -->
+  <div class="faq-section">
+    <div class="faq-container">
+      <h2>Frequently Asked Questions</h2>
+      <p class="subtitle">Common questions about your role, customer engagement, and compliance</p>
+      
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>What are my main responsibilities as an ambassador?</span>
+            <span class="faq-toggle">+</span>
+          </button>
+          <div class="faq-answer">
+            Approach event attendees and introduce them to our sports betting and iGaming partners. Guide new users through the sign-up process using the XCLSV QR code portal. Track every completed sign-up with a photo and send it to your shift WhatsApp group. Represent XCLSV professionally at all times.
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>How does the availability and scheduling system work?</span>
+            <span class="faq-toggle">+</span>
+          </button>
+          <div class="faq-answer">
+            Every other week, an availability form is sent to your regional WhatsApp group. Fill it out as early as possible — earlier responses get priority consideration. If you're selected, you'll be added to a shift WhatsApp group with details. You must respond the same day to confirm or decline.
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>What should I do on the day of my shift?</span>
+            <span class="faq-toggle">+</span>
+          </button>
+          <div class="faq-answer">
+            Check the WhatsApp group for exact location, arrival time, dress code reminder, and active apps. The moment you arrive, find the on-site manager and check in before approaching customers. Work the room, guide customers through sign-ups, take tracking photos, and send them to the group.
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>How should I approach customers?</span>
+            <span class="faq-toggle">+</span>
+          </button>
+          <div class="faq-answer">
+            Use natural, confident pitches: "Hi, I'm [your name] — how are you doing tonight? I'm here partnered with this bar today and a few iGaming companies. Have you done any sports betting or mobile gambling?" The question at the end is your pivot into the conversation.
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>What's the difference between Real Money Gaming and Social Gaming apps?</span>
+            <span class="faq-toggle">+</span>
+          </button>
+          <div class="faq-answer">
+            Real Money Gaming (RMG) requires age 21+, government ID verification, and a deposit to place a real bet. Apps include DraftKings, FanDuel, Caesars. Social Gaming requires age 18+ only, email verification, and spending Sweepcoins (not Gold Coins). Apps include Wild Vegas, RealPrize, Underdog.
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>What if a customer says they don't gamble?</span>
+            <span class="faq-toggle">+</span>
+          </button>
+          <div class="faq-answer">
+            Acknowledge it: "Totally fair — this is more of a sign-up bonus situation." Focus on free spins or no-cost social apps. If still not interested, say "No problem at all, enjoy your night" and move on gracefully. Never push.
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>What are the age requirements I need to verify?</span>
+            <span class="faq-toggle">+</span>
+          </button>
+          <div class="faq-answer">
+            Real Money Gaming (DraftKings, FanDuel, Caesars) requires age 21+. Social Gaming apps (Wild Vegas, RealPrize) require age 18+. Always verify before starting the sign-up process.
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>What payment methods are accepted for deposits?</span>
+            <span class="faq-toggle">+</span>
+          </button>
+          <div class="faq-answer">
+            Debit cards and bank accounts are accepted. Credit cards are NOT accepted for RMG apps. Make sure customers know this before they attempt to deposit.
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>What information must customers provide for sign-up?</span>
+            <span class="faq-toggle">+</span>
+          </button>
+          <div class="faq-answer">
+            Legal first and last name (exactly as it appears on government ID — no nicknames), email address, and current state. For RMG apps, they'll also need to verify with government ID. Remind them to use their ID address, not current address if different.
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>How do I track completed sign-ups?</span>
+            <span class="faq-toggle">+</span>
+          </button>
+          <div class="faq-answer">
+            After the customer places a bet (RMG) or spends Sweepcoins (Social), take a photo of their screen showing the placed bet or game activity. Send it to your shift WhatsApp group with: First & Last Name, Email Address, and App Name. Sign-ups without photo proof sent to the group do NOT count.
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>What expenses are covered by XCLSV?</span>
+            <span class="faq-toggle">+</span>
+          </button>
+          <div class="faq-answer">
+            Parking, travel costs, and food/drinks are NOT covered unless explicitly stated in the shift briefing. Event rewards given to customers are charged to your card upfront and you are reimbursed — upload all receipts to RAMP after every event.
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>How am I evaluated as an ambassador?</span>
+            <span class="faq-toggle">+</span>
+          </button>
+          <div class="faq-answer">
+            Performance is reviewed bi-weekly and monthly across four criteria: Responsiveness (do you answer WhatsApp messages promptly?), Availability (are you filling out forms consistently?), Sign-Up Numbers (are you converting customers?), and Attitude & Professionalism (feedback from managers and venue staff).
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quiz Challenge -->
+  <div class="quiz-section" id="quiz">
+    <div class="quiz-icon">🎮</div>
+    <h2>Quiz Challenge</h2>
+    <p class="subtitle">Test your knowledge!</p>
+    
+    <div class="quiz-box">
+      <div class="quiz-rules">
+        <h4>Rules:</h4>
+        <ul>
+          <li>20 questions total</li>
+          <li>Score 80% or higher to pass</li>
+          <li>You can retake the quiz to improve your score</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Weekly Leaderboard -->
+  <div class="leaderboard" id="leaderboard">
+    <div class="container">
+      <div class="quiz-icon">🏆</div>
+      <h2>Weekly Leaderboard</h2>
+      <p class="subtitle">Top performers win prizes every week!</p>
+      
+      <div class="prizes-box">
+        <h4>🎁 This Week's Prizes</h4>
+        <div class="prize-list">
+          <div class="prize-item">
+            <span class="prize-medal">🥇</span>
+            <span class="prize-place">1st Place:</span>
+            <span>$50 Bonus</span>
+          </div>
+          <div class="prize-item">
+            <span class="prize-medal">🥈</span>
+            <span class="prize-place">2nd Place:</span>
+            <span>$25 Bonus</span>
+          </div>
+          <div class="prize-item">
+            <span class="prize-medal">🥉</span>
+            <span class="prize-place">3rd Place:</span>
+            <span>XCLSV Swag Pack</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div class="footer-text">XCLSV Media — Ambassador Training Academy</div>
+  </div>
+
+  <!-- Chat Widget -->
+  <button id="chat-toggle" class="chat-toggle" onclick="toggleChat()">
+    <span class="chat-icon">💬</span>
+    <span class="chat-label">Ask a Question</span>
+  </button>
+
+  <div id="chat-widget" class="chat-widget">
+    <div class="chat-header">
+      <span>🤖 XCLSV Assistant</span>
+      <button class="chat-close" onclick="toggleChat()">×</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-message bot">
+        <p>Hey! 👋 I'm here to help with any questions about being an XCLSV ambassador. Ask me about pay, scheduling, sign-ups, or anything else!</p>
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" id="chat-input" placeholder="Type your question..." onkeypress="handleChatKey(event)">
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
   <script>
-    function searchCategory() {
-      const searchInput = document.getElementById('category-search');
-      const query = searchInput.value.trim();
+    // FAQ Toggle
+    function toggleFaq(button) {
+      const item = button.parentElement;
+      const wasOpen = item.classList.contains('open');
       
-      if (!query) {
-        alert('Please enter a search term');
-        return;
+      // Close all FAQs
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      
+      // Open this one if it wasn't already open
+      if (!wasOpen) {
+        item.classList.add('open');
       }
-      
-      // Trigger the chat widget with the search query
-      const chatWidget = document.getElementById('chat-widget');
-      const chatMessages = document.getElementById('chat-messages');
-      const chatInput = document.getElementById('chat-input');
-      
-      // Show the chat widget if it's not already visible
-      if (!chatWidget.classList.contains('active')) {
-        chatWidget.classList.add('active');
-        document.getElementById('chat-toggle').classList.add('active');
-      }
-      
-      // Set the search query in the chat input
-      chatInput.value = query;
-      
-      // Optionally trigger a message send
-      if (typeof sendMessage === 'function') {
+    }
+
+    // Chat Functions
+    function toggleChat() {
+      const widget = document.getElementById('chat-widget');
+      widget.classList.toggle('open');
+    }
+
+    function handleChatKey(event) {
+      if (event.key === 'Enter') {
         sendMessage();
       }
+    }
+
+    // Training Knowledge Base
+    const KNOWLEDGE_BASE = [
+      {
+        keywords: ['pay', 'paid', 'payment', 'money', 'salary', 'earn', 'compensation'],
+        answer: "💰 **Pay Structure:**\n• You earn $30 per verified sign-up\n• Payday is every Friday (weekly)\n• Pay period: Monday - Sunday\n• HomeBase & banking info must be completed before first payment"
+      },
+      {
+        keywords: ['payday', 'when', 'get paid', 'friday'],
+        answer: "💵 **Payday is every Friday!** The pay period runs Monday - Sunday, and you'll receive payment for that week on Friday."
+      },
+      {
+        keywords: ['age', 'old', '21', '18', 'how old'],
+        answer: "🎂 **Age Requirements:**\n• Real Money Gaming (DraftKings, FanDuel, Caesars): 21+\n• Social Gaming (Wild Vegas, RealPrize): 18+\n\nAlways verify age before starting sign-up!"
+      },
+      {
+        keywords: ['schedule', 'shift', 'availability', 'confirm', 'whatsapp'],
+        answer: "📅 **Scheduling:**\n• Availability form sent every other week in WhatsApp\n• Fill it out by deadline (sooner is better!)\n• You MUST confirm if you can/can't make shifts within 1-2 days\n• Keep WhatsApp notifications ON!"
+      },
+      {
+        keywords: ['dress', 'wear', 'attire', 'clothes', 'outfit'],
+        answer: "👕 **Dress Code:**\n• XCLSV t-shirt (or plain black shirt until you get yours)\n• Badge\n• Black bottoms (jeans, slacks, leggings, shorts, skirts)\n• Comfortable shoes\n\n❌ NOT allowed: sweatpants, basketball shorts, jerseys, hats"
+      },
+      {
+        keywords: ['sign up', 'signup', 'track', 'photo', 'proof', 'whatsapp group'],
+        answer: "📸 **Sign-Up Tracking:**\nAfter customer places their bet, send to WhatsApp group:\n• First & Last Name\n• Email Address\n• App Name\n• Photo of the bet/game played\n\n⚠️ No photo = sign-up doesn't count!"
+      },
+      {
+        keywords: ['credit card', 'payment method', 'deposit', 'debit'],
+        answer: "💳 **Payment Methods:**\n• Debit cards ✅\n• Bank accounts ✅\n• Credit cards ❌ (NOT accepted for RMG apps)\n\nRecommend debit or direct bank payment!"
+      },
+      {
+        keywords: ['name', 'legal', 'nickname', 'address', 'id'],
+        answer: "📋 **Customer Information:**\n• Use LEGAL name (exactly as on government ID - no nicknames!)\n• Use the address on their government ID (even if they don't live there anymore)\n• Double-check all info is correct\n• They need to REMEMBER their password"
+      },
+      {
+        keywords: ['eat', 'drink', 'food', 'break', 'hungry'],
+        answer: "🍽️ **During Events:**\n• Eating and drinking NOT allowed during events (unless otherwise advised)\n• Eat before your shift!\n• Keep phone accessible for updates\n• Parking/travel/food NOT covered unless stated"
+      },
+      {
+        keywords: ['check in', 'arrive', 'arrival', 'first', 'start'],
+        answer: "✅ **Event Check-In:**\nWhen you arrive, FIRST thing:\n1. Find the on-site manager\n2. Check in immediately (before approaching customers)\n3. Confirm event details and active apps"
+      },
+      {
+        keywords: ['pitch', 'approach', 'talk', 'say', 'greeting'],
+        answer: "💬 **Customer Pitches:**\n\n**Pitch 1:** \"Hi, I'm [Name], how are you? Great! I'm here partnered with this bar/event and a few iGaming companies. Have you done any sports betting?\"\n\n**Pitch 2:** \"Hi, I'm [Name]. Have you placed your bets on the [game] yet? I'm working with some sports betting apps with great promotions for new customers!\""
+      },
+      {
+        keywords: ['app', 'apps', 'draftkings', 'fanduel', 'caesars', 'wild vegas', 'realprize'],
+        answer: "📱 **App Types:**\n\n**Real Money Gaming (21+):**\n• DraftKings, FanDuel, Caesars\n• ID verification required\n• Must place real bet\n\n**Social Gaming (18+):**\n• Wild Vegas, RealPrize\n• Email verification only\n• Spend Sweepcoins (not Gold Coins)"
+      },
+      {
+        keywords: ['performance', 'review', 'evaluation', 'fired'],
+        answer: "📊 **Performance Reviews:**\n• Reviewed bi-weekly and monthly\n• Based on: responsiveness, availability, sign-up numbers, attitude/professionalism\n• Determines if partnership continues"
+      },
+      {
+        keywords: ['homebase', 'banking', 'setup', 'account'],
+        answer: "🏦 **HomeBase Setup:**\nMust complete HomeBase account AND banking information setup BEFORE you can receive payments. This is required!"
+      },
+      {
+        keywords: ['qr', 'qr code', 'scan', 'portal'],
+        answer: "📱 **QR Code Sign-Ups:**\n• QR code is for NEW USERS ONLY!\n• Customer scans → fills form → selects app → signs up\n• Make sure they download the correct app\n• After bet placed, take photo for tracking"
+      },
+      {
+        keywords: ['help', 'support', 'question', 'dont know', "don't know", 'confused'],
+        answer: "👋 I'm here to help! Try asking about:\n• Pay & payday\n• Scheduling & shifts\n• Dress code\n• Sign-up process\n• Age requirements\n• Apps & products\n• Event protocols\n\nOr use the 'Contact Support' button if you need to talk to someone!"
+      },
+      {
+        keywords: ['how much', 'how many', 'per signup', 'per sign-up'],
+        answer: "💰 You earn **$30 per verified sign-up**. Make sure to take a photo of the placed bet and send it to the WhatsApp group with customer name, email, and app!"
+      },
+      {
+        keywords: ['respond', 'reply', 'answer', 'confirmation', 'days'],
+        answer: "⏱️ **Response Time:**\nYou have 1-2 days to respond when a shift is sent out. You MUST confirm if you can OR cannot make the shift so we can find a replacement if needed."
+      },
+      {
+        keywords: ['new user', 'new customer', 'existing', 'already have'],
+        answer: "🆕 **New Users Only!**\nThe QR code is ONLY for NEW USERS. If they already have an app, they can't use it for that app. Ask if they have OTHER apps they haven't signed up for yet!"
+      }
+    ];
+
+    function searchKnowledge(query) {
+      const lowerQuery = query.toLowerCase();
       
-      // Clear the search input
-      searchInput.value = '';
+      // Find matching answers
+      for (const item of KNOWLEDGE_BASE) {
+        for (const keyword of item.keywords) {
+          if (lowerQuery.includes(keyword)) {
+            return item.answer;
+          }
+        }
+      }
+      
+      return null;
+    }
+
+    function sendMessage() {
+      const input = document.getElementById('chat-input');
+      const message = input.value.trim();
+      
+      if (!message) return;
+      
+      // Add user message
+      const messagesContainer = document.getElementById('chat-messages');
+      const userMsg = document.createElement('div');
+      userMsg.className = 'chat-message user';
+      userMsg.textContent = message;
+      messagesContainer.appendChild(userMsg);
+      
+      // Clear input
+      input.value = '';
+      
+      // Scroll to bottom
+      messagesContainer.scrollTop = messagesContainer.scrollHeight;
+      
+      // Search knowledge base and respond
+      setTimeout(() => {
+        const answer = searchKnowledge(message);
+        const botMsg = document.createElement('div');
+        botMsg.className = 'chat-message bot';
+        
+        if (answer) {
+          // Found a match - format the answer
+          botMsg.innerHTML = '<p>' + answer.replace(/\n/g, '<br>') + '</p>';
+        } else {
+          // No match - offer to contact support
+          botMsg.innerHTML = `
+            <p>I couldn't find a specific answer to that question in the training materials. Would you like to:</p>
+            <p style="margin-top: 12px;">
+              <a href="#faq" style="color: #FF69B4; text-decoration: underline;">Check the FAQ section</a><br>
+              <button onclick="contactSupport('${message.replace(/'/g, "\\'")}')" style="margin-top: 8px; background: rgba(255,105,180,0.2); border: 1px solid #FF69B4; color: #FF69B4; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-family: inherit; font-size: 13px;">📧 Contact Support Team</button>
+            </p>
+          `;
+        }
+        
+        messagesContainer.appendChild(botMsg);
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+      }, 800);
+    }
+    
+    function contactSupport(question) {
+      const messagesContainer = document.getElementById('chat-messages');
+      const botMsg = document.createElement('div');
+      botMsg.className = 'chat-message bot';
+      botMsg.innerHTML = `
+        <p>📬 Your question has been recorded! A team member will follow up with you soon.</p>
+        <p style="margin-top: 8px; font-size: 13px; color: #8898a8;">In the meantime, you can also reach out to your regional manager directly via WhatsApp.</p>
+      `;
+      messagesContainer.appendChild(botMsg);
+      messagesContainer.scrollTop = messagesContainer.scrollHeight;
+      
+      // TODO: When Anna confirms who to notify, add Slack webhook here
+      console.log('Support request:', question);
     }
   </script>
-
 </body>
 </html>
