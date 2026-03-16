@@ -6,6 +6,34 @@
   <title>XCLSV Ambassador Training Academy</title>
   <script type="module" crossorigin src="/assets/index-CNcJoHVZ.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-BxT3Er2n.css">
+  <style>
+    /* Search bar responsive styles */
+    @media (max-width: 768px) {
+      .nav-search {
+        display: none !important;
+      }
+      
+      /* Show search bar below nav on mobile */
+      .nav::after {
+        content: '';
+        display: block;
+        width: 100%;
+      }
+    }
+    
+    /* Search input focus state */
+    #category-search:focus {
+      outline: none;
+      border-color: rgba(255,105,180,0.5);
+      box-shadow: 0 0 0 2px rgba(255,105,180,0.1);
+    }
+    
+    /* Search button hover state */
+    .nav-search button:hover {
+      background: rgba(255,105,180,0.2);
+      border-color: rgba(255,105,180,0.5);
+    }
+  </style>
 </head>
 <body>
   <div id="app">
@@ -19,6 +47,21 @@
         <button class="nav-link active" data-section="training">Knowledge Hub</button>
         <button class="nav-link" data-section="quiz">Quiz Challenge</button>
         <button class="nav-link" data-section="leaderboard">Leaderboard</button>
+      </div>
+      <div class="nav-search" style="display: flex; align-items: center; gap: 8px; margin-left: auto;">
+        <input 
+          type="text" 
+          id="category-search" 
+          placeholder="Search categories..." 
+          style="padding: 8px 12px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.05); color: #f0ece4; font-size: 14px; width: 200px; font-family: inherit;"
+          onkeypress="if(event.key==='Enter'){searchCategory()}"
+        />
+        <button 
+          onclick="searchCategory()" 
+          style="padding: 8px 16px; border-radius: 6px; border: 1px solid rgba(255,105,180,0.3); background: rgba(255,105,180,0.12); color: #FF69B4; font-size: 14px; cursor: pointer; font-family: inherit; font-weight: 500;"
+        >
+          🔍 Search
+        </button>
       </div>
     </nav>
 
@@ -243,6 +286,40 @@
       </div>
     </div>
   </div>
+
+  <script>
+    function searchCategory() {
+      const searchInput = document.getElementById('category-search');
+      const query = searchInput.value.trim();
+      
+      if (!query) {
+        alert('Please enter a search term');
+        return;
+      }
+      
+      // Trigger the chat widget with the search query
+      const chatWidget = document.getElementById('chat-widget');
+      const chatMessages = document.getElementById('chat-messages');
+      const chatInput = document.getElementById('chat-input');
+      
+      // Show the chat widget if it's not already visible
+      if (!chatWidget.classList.contains('active')) {
+        chatWidget.classList.add('active');
+        document.getElementById('chat-toggle').classList.add('active');
+      }
+      
+      // Set the search query in the chat input
+      chatInput.value = query;
+      
+      // Optionally trigger a message send
+      if (typeof sendMessage === 'function') {
+        sendMessage();
+      }
+      
+      // Clear the search input
+      searchInput.value = '';
+    }
+  </script>
 
 </body>
 </html>
